@@ -1,7 +1,7 @@
 {
   "name": "us-bank-credit",
   "title": "US Commercial Bank Deposits, Loans and Credit, Weekly since 1973",
-  "description": "Deposits at US commercial banks jumped by $4.8 trillion, more than a third, between February 2020 and April 2022, then fell for the first time since the 1990s, losing $270 billion in two weeks after Silicon Valley Bank failed in March 2023; they reached $20 trillion in December 2026. Weekly deposits, loans, securities and total assets of all US commercial banks since 1973, from the Federal Reserve's H.8 release. Updated weekly.",
+  "description": "Deposits at US commercial banks jumped by $4.8 trillion, more than a third, between February 2020 and April 2022, then fell year on year for the first time since 1994, losing $270 billion in two weeks after Silicon Valley Bank failed in March 2023; they reached $20 trillion in December 2026. Weekly deposits, loans, securities and total assets of all US commercial banks since 1973, from the Federal Reserve's H.8 release. Updated weekly.",
   "licenses": [
     {
       "name": "US-PD",
@@ -109,7 +109,7 @@
   "views": [
     {
       "name": "deposits-loans",
-      "title": "US bank deposits jumped in 2020, then fell for the first time since the 1990s",
+      "title": "US bank deposits jumped in 2020, then fell year on year for the first time since 1994",
       "description": "Deposits and loans and leases at all US commercial banks, trillions of US dollars, seasonally adjusted, weekly since 1973 (Federal Reserve H.8). Not adjusted for inflation.",
       "resources": [
         "bank-credit"
