@@ -40,7 +40,7 @@
           {
             "name": "date",
             "type": "date",
-            "description": "Wednesday the figures refer to (weekly averages of daily figures for the week ending that Wednesday)."
+            "description": "Wednesday the figures refer to (close-of-business Wednesday levels)."
           },
           {
             "name": "bank_credit",
