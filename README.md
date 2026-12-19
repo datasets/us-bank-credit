@@ -1,0 +1,21 @@
+Deposits at US commercial banks jumped by $4.8 trillion, more than a third, between February 2020 and April 2022, a rise usually put down to pandemic relief payments and the Federal Reserve's asset purchases. Then they fell for the first time since the 1990s: they shrank by about $270 billion in the two weeks after Silicon Valley Bank failed in March 2023 and bottomed out at $17.2 trillion that April, before climbing back to $20 trillion by December 2026. This dataset gives the weekly deposits, loans, securities and total assets of all US commercial banks since 1973, from the Federal Reserve's H.8 release.
+
+## What stands out
+
+- **Banks borrowed heavily when deposits ran**: their borrowings rose from $2.0 trillion to $2.5 trillion in the two weeks after 8 March 2023.
+- **Banks lend out less of their deposits than they used to**: loans equalled 97% of deposits in 2000, but only 60% at the end of 2021 and 72% in December 2026.
+- **Year-on-year falls in deposits are rare**: before 2022 the last came in 1993 and 1994; loans fell in 2009-11 after the financial crisis and briefly in 2021.
+
+## Data
+
+- `data/bank-credit.csv`: one row per week, from the week ending 3 January 1973: bank credit and its parts (securities; loans and leases, including commercial and industrial, real estate and consumer loans), cash assets, total assets, deposits (including large time deposits), borrowings and total liabilities of all commercial banks in the US, in millions of dollars.
+
+The figures are seasonally adjusted weekly levels for the week ending each Wednesday, estimated by the Fed mostly from a sample of banks' weekly reports and benchmarked to their quarterly Call Reports; the Fed revises past weeks when new benchmarks arrive. They cover domestically chartered banks and US branches and agencies of foreign banks. Amounts are in current dollars, not adjusted for inflation. Changes in accounting rules and in the set of banks reporting can cause jumps in the levels; the H.8 release notes list them.
+
+## Source and licence
+
+Board of Governors of the Federal Reserve System, [H.8 Assets and Liabilities of Commercial Banks in the United States](https://www.federalreserve.gov/releases/h8/), from the release's [data package](https://www.federalreserve.gov/releases/h8/data/FRB_h8_xml.zip). A work of the US federal government, in the public domain in the US; this package is also dedicated to the public domain. Please credit the Federal Reserve Board.
+
+## Upkeep
+
+Updated weekly. A GitHub Actions job downloads the H.8 data package every Friday, rebuilds the file with `python3 scripts/build.py`, runs a data check (no empty, shrunken or reshaped files) and commits to the main branch if it passes. The Fed plans to retire this download package on 31 March 2027; the source will be switched before then.

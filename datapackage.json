@@ -1,0 +1,201 @@
+{
+  "name": "us-bank-credit",
+  "title": "US Commercial Bank Deposits, Loans and Credit, Weekly since 1973",
+  "description": "Deposits at US commercial banks jumped by $4.8 trillion, more than a third, between February 2020 and April 2022, then fell for the first time since the 1990s, losing $270 billion in two weeks after Silicon Valley Bank failed in March 2023; they reached $20 trillion in December 2026. Weekly deposits, loans, securities and total assets of all US commercial banks since 1973, from the Federal Reserve's H.8 release. Updated weekly.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.federalreserve.gov/disclaimer.htm",
+      "title": "Public domain: a work of the US federal government (Board of Governors of the Federal Reserve System)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Board of Governors of the Federal Reserve System, H.8 Assets and Liabilities of Commercial Banks in the United States",
+      "path": "https://www.federalreserve.gov/releases/h8/"
+    },
+    {
+      "title": "H.8 data package (SDMX XML)",
+      "path": "https://www.federalreserve.gov/releases/h8/data/FRB_h8_xml.zip"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "bank-credit",
+      "path": "data/bank-credit.csv",
+      "title": "Assets and liabilities of all US commercial banks, weekly",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Wednesday the figures refer to (weekly averages of daily figures for the week ending that Wednesday)."
+          },
+          {
+            "name": "bank_credit",
+            "type": "number",
+            "description": "Bank credit: securities plus loans and leases, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "securities",
+            "type": "number",
+            "description": "Securities held (Treasury, agency and other), all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "loans_and_leases",
+            "type": "number",
+            "description": "Loans and leases in bank credit, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "commercial_industrial_loans",
+            "type": "number",
+            "description": "Commercial and industrial loans, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "real_estate_loans",
+            "type": "number",
+            "description": "Real estate loans, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "consumer_loans",
+            "type": "number",
+            "description": "Consumer loans (credit cards, car loans and other), all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "cash_assets",
+            "type": "number",
+            "description": "Cash assets, including reserves held at the Federal Reserve, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "total_assets",
+            "type": "number",
+            "description": "Total assets, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "deposits",
+            "type": "number",
+            "description": "Deposits, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "large_time_deposits",
+            "type": "number",
+            "description": "Large time deposits ($100,000 or more), all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "borrowings",
+            "type": "number",
+            "description": "Borrowings, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          },
+          {
+            "name": "total_liabilities",
+            "type": "number",
+            "description": "Total liabilities, all commercial banks in the US, seasonally adjusted, millions of US dollars."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "deposits-loans",
+      "title": "US bank deposits jumped in 2020, then fell for the first time since the 1990s",
+      "description": "Deposits and loans and leases at all US commercial banks, trillions of US dollars, seasonally adjusted, weekly since 1973 (Federal Reserve H.8). Not adjusted for inflation.",
+      "resources": [
+        "bank-credit"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "fold": [
+              "deposits",
+              "loans_and_leases"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "filter": "datum.v != null && datum.v !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.v) / 1e6",
+            "as": "tn"
+          },
+          {
+            "calculate": "datum.k == 'deposits' ? 'Deposits' : 'Loans and leases'",
+            "as": "Series"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 11
+            }
+          },
+          "y": {
+            "field": "tn",
+            "type": "quantitative",
+            "axis": {
+              "title": "Trillions of US dollars"
+            }
+          },
+          "color": {
+            "field": "Series",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Deposits",
+                "Loans and leases"
+              ],
+              "range": [
+                "#111827",
+                "#c2410c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "date",
+              "type": "temporal",
+              "format": "%d %b %Y",
+              "title": "Week ending"
+            },
+            {
+              "field": "Series"
+            },
+            {
+              "field": "tn",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "$ trillion"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
