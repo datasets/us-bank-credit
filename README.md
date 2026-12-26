@@ -18,4 +18,4 @@ Board of Governors of the Federal Reserve System, [H.8 Assets and Liabilities of
 
 ## Upkeep
 
-Updated weekly. A GitHub Actions job downloads the H.8 data package every Friday, rebuilds the file with `python3 scripts/build.py`, runs a data check (no empty, shrunken or reshaped files) and commits to the main branch if it passes. The Fed plans to retire this download package on 31 March 2027; the source will be switched before then.
+Updated weekly. A GitHub Actions job downloads the H.8 data package every Friday, rebuilds the file with `python3 scripts/build.py`, runs a data check (no empty, shrunken or reshaped files) and commits to the main branch if it passes. The Fed is closing its Data Download Program in 2027, but says the XML file used here will stay on the H.8 release page.
