@@ -1,10 +1,10 @@
-Deposits at US commercial banks jumped by $4.8 trillion, more than a third, between February 2020 and April 2022, a rise usually put down to pandemic relief payments and the Federal Reserve's asset purchases. Then they fell for the first time since the 1990s: they shrank by about $270 billion in the two weeks after Silicon Valley Bank failed in March 2023 and bottomed out at $17.2 trillion that April, before climbing back to $20 trillion by December 2026. This dataset gives the weekly deposits, loans, securities and total assets of all US commercial banks since 1973, from the Federal Reserve's H.8 release.
+Deposits at US commercial banks jumped by $4.8 trillion, more than a third, between February 2020 and April 2022, a rise usually put down to pandemic relief payments and the Federal Reserve's asset purchases. Then they fell year on year for the first time since 1994: they shrank by about $270 billion in the two weeks after Silicon Valley Bank failed in March 2023 and bottomed out at $17.2 trillion that April, before climbing back to $20 trillion by December 2026. This dataset gives the weekly deposits, loans, securities and total assets of all US commercial banks since 1973, from the Federal Reserve's H.8 release.
 
 ## What stands out
 
 - **Banks borrowed heavily when deposits ran**: their borrowings rose from $2.0 trillion to $2.5 trillion in the two weeks after 8 March 2023.
 - **Banks lend out less of their deposits than they used to**: loans roughly equalled deposits in 2000 (about 99%), but only 60% at the end of 2021 and 72% in December 2026.
-- **Year-on-year falls in deposits are rare**: before 2022 the last came in 1993 and 1994; loans fell in 1975-76, 1991-93, 2009-11 after the financial crisis, and in 2021.
+- **Year-on-year falls in deposits are rare**: before 2022 the last came in 1993 and 1994. Loans fell in 1975-76, 1991-93, for a few weeks in 2002, in 2009-11 after the financial crisis, and in 2021.
 
 ## Data
 
