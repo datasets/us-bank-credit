@@ -3,7 +3,7 @@ Deposits at US commercial banks jumped by $4.8 trillion, more than a third, betw
 ## What stands out
 
 - **Banks borrowed heavily when deposits ran**: their borrowings rose from $2.0 trillion to $2.5 trillion in the two weeks after 8 March 2023.
-- **Banks lend out less of their deposits than they used to**: loans roughly equalled deposits in 2000 (about 99%), but only 60% at the end of 2021 and 72% in December 2026.
+- **Banks lend out less of their deposits than in 2000**: loans were about 71% of deposits in 1973 and 99% in 2000, and near that again in late 2008. They fell to 60% at the end of 2021 and were 72% in December 2026, much as in the 1970s.
 - **Year-on-year falls in deposits are rare**: before 2022 the last came in 1993 and 1994. Loans fell in 1975-76, 1991-93, for a few weeks in 2002, in 2009-11 after the financial crisis, and in 2021.
 
 ## Data
